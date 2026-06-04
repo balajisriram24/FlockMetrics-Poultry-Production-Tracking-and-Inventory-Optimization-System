@@ -366,6 +366,7 @@ def handle_error(e):
 
 
 # ==================== RUN ====================
+# ==================== RUN ====================
 if __name__ == "__main__":
     try:
         client.admin.command("ping")
@@ -375,6 +376,7 @@ if __name__ == "__main__":
             print("Edit backend/.env - check MONGODB_URI has correct password.")
             print("If password has @ # % etc, URL-encode: @ -> %40, # -> %23\n")
         raise SystemExit(1)
+
     except ServerSelectionTimeoutError:
         print("\n*** MongoDB connection failed! ***")
         if "YOUR_PASSWORD" in MONGODB_URI:
@@ -385,10 +387,12 @@ if __name__ == "__main__":
             print("Check backend/.env - ensure MONGODB_URI has correct password.")
         print("Get connection string from mongodb.com/atlas\n")
         raise SystemExit(1)
-init_database()
 
-port = int(os.environ.get("PORT", 5000))
+    init_database()
 
-print(f"Backend running on port {port}")
+    port = int(os.environ.get("PORT", 5000))
 
-app.run(host="0.0.0.0", port=port)
+    print(f"Backend running on port {port}")
+    print("API docs: /api/login, /api/dashboard, /api/animals, /api/sales, /api/profit, /api/reports")
+
+    app.run(host="0.0.0.0", port=port)
