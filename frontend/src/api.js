@@ -1,7 +1,6 @@
 /**
  * API service - all backend API calls
- * Backend runs at http://localhost:5000
- * Vite proxy forwards /api to backend
+ * Backend runs at https://flockmetrics-poultry-production-tracking.onrender.com/api
  */
 
 const API_BASE = 'https://flockmetrics-poultry-production-tracking.onrender.com/api'
@@ -15,14 +14,16 @@ async function fetchJson(url, options = {}) {
       headers: { 'Content-Type': 'application/json', ...options.headers }
     })
   } catch (err) {
-    throw new Error('Cannot connect to backend. Start it with: cd backend && python app.py')
+    throw new Error('Cannot connect to backend')
   }
+
   const data = await res.json().catch(() => ({}))
+
   if (!res.ok) {
     let msg = data.message || data.error || 'Request failed'
-    if (res.status >= 500 && msg === 'Request failed') msg = 'Backend error - check MongoDB in backend/.env'
     throw new Error(msg)
   }
+
   return data
 }
 
@@ -58,11 +59,7 @@ export async function addAnimal(animal) {
   })
 }
 
-/**
- * API service...
- */
-const API_BASE = 'https://flockmetrics-poultry-production-tracking.onrender.com/api'
-{
+export async function updateAnimal(id, animal) {
   return fetchJson(`${API_BASE}/animals/${id}`, {
     method: 'PUT',
     body: JSON.stringify(animal)
