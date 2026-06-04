@@ -4,7 +4,7 @@
  * Vite proxy forwards /api to backend
  */
 
-const API_BASE = '/api'
+const API_BASE = 'https://flockmetrics-poultry-production-tracking.onrender.com/api'
 
 // Helper for fetch with JSON
 async function fetchJson(url, options = {}) {
