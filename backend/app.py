@@ -385,7 +385,10 @@ if __name__ == "__main__":
             print("Check backend/.env - ensure MONGODB_URI has correct password.")
         print("Get connection string from mongodb.com/atlas\n")
         raise SystemExit(1)
-    init_database()
-    print("Backend running at http://localhost:5000")
-    print("API docs: /api/login, /api/dashboard, /api/animals, /api/sales, /api/profit, /api/reports")
-    app.run(debug=True, port=5000)
+init_database()
+
+port = int(os.environ.get("PORT", 5000))
+
+print(f"Backend running on port {port}")
+
+app.run(host="0.0.0.0", port=port)
