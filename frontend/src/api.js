@@ -58,7 +58,11 @@ export async function addAnimal(animal) {
   })
 }
 
-export async function updateAnimal(id, animal) {
+/**
+ * API service...
+ */
+const API_BASE = 'https://flockmetrics-poultry-production-tracking.onrender.com/api'
+{
   return fetchJson(`${API_BASE}/animals/${id}`, {
     method: 'PUT',
     body: JSON.stringify(animal)
